@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Внедрение AI-агентов в бизнес</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#6366f1',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(14, 165, 233, 0.5);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-darker text-white antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 bg-darker/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-xl font-bold gradient-text">AI Implementation</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#hero" class="hover:text-primary transition-colors">Главная</a>
+                        <a href="#benefits" class="hover:text-primary transition-colors">Польза</a>
+                        <a href="#trust" class="hover:text-primary transition-colors">Кейсы</a>
+                        <a href="#pricing" class="hover:text-primary transition-colors">Тарифы</a>
+                        <a href="#contact" class="hover:text-primary transition-colors">Контакты</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-white p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-darker border-b border-white/5">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#hero" class="block px-3 py-2 hover:text-primary">Главная</a>
+                <a href="#benefits" class="block px-3 py-2 hover:text-primary">Польза</a>
+                <a href="#trust" class="block px-3 py-2 hover:text-primary">Кейсы</a>
+                <a href="#pricing" class="block px-3 py-2 hover:text-primary">Тарифы</a>
+                <a href="#contact" class="block px-3 py-2 hover:text-primary">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-gradient-to-br from-dark via-darker to-dark"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%239C92AC&quot; fill-opacity=&quot;0.03&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm mb-6">
+                        <span class="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></span>
+                        Консультации и внедрение
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        Ваши сотрудники тратят <span class="gradient-text">40% времени</span> на рутину, которую может делать AI
+                    </h1>
+                    <p class="text-lg sm:text-xl text-gray-400 mb-8 leading-relaxed max-w-lg">
+                        Внедряю интеллектуальных агентов в бизнес-процессы. Автоматизирую ответы клиентам, обработку заявок, документооборот и аналитику. Освобождаю людей для сложных задач.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-medium rounded-lg text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">
+                            Обсудить внедрение
+                        </a>
+                        <a href="#benefits" class="inline-flex items-center justify-center px-8 py-4 border border-white/20 text-base font-medium rounded-lg text-white hover:bg-white/5 transition-colors">
+                            Как это работает
+                        </a>
+                    </div>
+                    <div class="mt-8 flex items-center gap-6 text-sm text-gray-500">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>От 2 недель</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>ROI от 300%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:flex justify-center reveal">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-full blur-3xl opacity-20"></div>
+                        <div class="relative">
+                            <img src="photo.jpg" alt="Наталья — внедрение AI-агентов" class="w-72 h-72 object-cover rounded-full border-4 border-white/10 shadow-2xl shadow-primary/20">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Section -->
+    <section class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">Бизнес теряет деньги каждый день</h2>
+                <p class="text-lg text-gray-400 mb-12">Пока вы читаете этот текст, ваши конкуренты автоматизируют процессы. Вот что происходит без AI-агентов:</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass rounded-xl p-6 reveal card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Медленные ответы</h3>
+                    <p class="text-gray-400">Клиенты уходят к конкурентам, если не получают ответ за 5 минут. Среднее время ответа в российском бизнесе — 4 часа.</p>
+                </div>
+                <div class="glass rounded-xl p-6 reveal card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Растущие расходы</h3>
+                    <p class="text-gray-400">Наем каждого нового сотрудника в поддержку стоит 150+ тыс. руб. в месяц. Объём рутины растёт быстрее, чем штат.</p>
+                </div>
+                <div class="glass rounded-xl p-6 reveal card-hover">
+                    <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Человеческие ошибки</h3>
+                    <p class="text-gray-400">Опечатки в документах, забытые заявки, потерянные лиды. 23% клиентских обращений уходят в никуда из-за человеческого фактора.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">Что меняется после внедрения</h2>
+                <p class="text-lg text-gray-400 mb-12">AI-агент работает 24/7, не устаёт, не болеет, не уходит в отпуск. Конкретные результаты через 30 дней:</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass rounded-xl p-6 text-center reveal card-hover">
+                    <div class="text-4xl font-bold gradient-text mb-2">5x</div>
+                    <div class="text-sm font-medium text-gray-300">быстрее обработка заявок</div>
+                </div>
+                <div class="glass rounded-xl p-6 text-center reveal card-hover">
+                    <div class="text-4xl font-bold gradient-text mb-2">-60%</div>
+                    <div class="text-sm font-medium text-gray-300">нагрузка на поддержку</div>
+                </div>
+                <div class="glass rounded-xl p-6 text-center reveal card-hover">
+                    <div class="text-4xl font-bold gradient-text mb-2">99.8%</div>
+                    <div class="text-sm font-medium text-gray-300">точность ответов агента</div>
+                </div>
+                <div class="glass rounded-xl p-6 text-center reveal card-hover">
+                    <div class="text-4xl font-bold gradient-text mb-2">24/7</div>
+                    <div class="text-sm font-medium text-gray-300">работа без перерывов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">Как проходит внедрение</h2>
+                <p class="text-lg text-gray-400 mb-12">От первой встречи до работающего агента — прозрачный процесс с чёткими этапами:</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative reveal">
+                    <div class="glass rounded-xl p-8 h-full">
+                        <div class="text-5xl font-bold text-white/10 absolute top-4 right-4">01</div>
+                        <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Аудит процессов</h3>
+                        <p class="text-gray-400">Анализирую ваши текущие процессы, выявляю точки роста и рассчитываю потенциальную экономию. Формирую ТЗ под ваши задачи.</p>
+                    </div>
+                </div>
+                <div class="relative reveal">
+                    <div class="glass rounded-xl p-8 h-full">
+                        <div class="text-5xl font-bold text-white/10 absolute top-4 right-4">02</div>
+                        <div class="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Разработка и тесты</h3>
+                        <p class="text-gray-400">Создаю и обучаю AI-агента на ваших данных. Провожу тестирование в безопасной среде. Корректирую поведение до идеального результата.</p>
+                    </div>
+                </div>
+                <div class="relative reveal">
+                    <div class="glass rounded-xl p-8 h-full">
+                        <div class="text-5xl font-bold text-white/10 absolute top-4 right-4">03</div>
+                        <div class="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Запуск и поддержка</h3>
+                        <p class="text-gray-400">Внедряю агента в вашу инфраструктуру. Обучаю команду. Первые 30 дней — сопровождение и доработка без дополнительной оплаты.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section id="trust" class="py-20 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">Кому уже помогла</h2>
+                <p class="text-lg text-gray-400 mb-12">Реальные результаты внедрения в компаниях разного масштаба:</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="glass rounded-xl p-8 reveal card-hover">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">И</div>
+                        <div>
+                            <div class="font-semibold">Интернет-магазин</div>
+                            <div class="text-sm text-gray-500">eCommerce</div>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-bold gradient-text mb-2">+40%</div>
+                    <p class="text-gray-400 text-sm">рост конверсии после внедрения агента для обработки заказов и консультаций в чате</p>
+                </div>
+                <div class="glass rounded-xl p-8 reveal card-hover">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center text-secondary font-bold">С</div>
+                        <div>
+                            <div class="font-semibold">Сервисная компания</div>
+                            <div class="text-sm text-gray-500">B2B услуги</div>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-bold gradient-text mb-2">-55%</div>
+                    <p class="text-gray-400 text-sm">сокращение времени обработки входящих заявок на первичную консультацию</p>
+                </div>
+                <div class="glass rounded-xl p-8 reveal card-hover">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">М</div>
+                        <div>
+                            <div class="font-semibold">Медицинская клиника</div>
+                            <div class="text-sm text-gray-500">Здравоохранение</div>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-bold gradient-text mb-2">2.5x</div>
+                    <p class="text-gray-400 text-sm">увеличение количества записей через автоматизацию предварительного скрининга</p>
+                </div>
+            </div>
+            <div class="max-w-3xl mx-auto reveal">
+                <div class="glass rounded-xl p-8">
+                    <svg class="w-10 h-10 text-primary/40 mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p class="text-lg text-gray-300 mb-6 italic">"За два месяца работы с Натальей мы полностью перестроили первую линию поддержки. Агент обрабатывает 80% типовых обращений, а наши люди занимаются сложными кейсами. ROI превысил ожидания."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white font-semibold">АК</div>
+                        <div>
+                            <div class="font-semibold">Алексей К.</div>
+                            <div class="text-sm text-gray-500">COO, FinTech-компания</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">Тарифы</h2>
+                <p class="text-lg text-gray-400 mb-12">Выберите подходящий формат сотрудничества или обсудим кастомное решение под ваши задачи.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass rounded-xl p-8 reveal card-hover flex flex-col">
+                    <h3 class="text-xl font-semibold mb-2">Базовый</h3>
+                    <p class="text-sm text-gray-500 mb-6">Быстрый старт с одним агентом</p>
+                    <ul class="space-y-3 text-gray-400 text-sm mb-8 flex-1">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Разработка и внедрение одного AI-агента</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Обучение на ваших данных (до 500 записей)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Интеграция с одним каналом (чат, email, CRM)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Техническая поддержка 14 дней после запуска</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-lg border border-white/20 text-white font-medium hover:bg-white/5 transition-colors">
+                        Оставить заявку
+                    </a>
+                </div>
+
+                <div class="glass rounded-xl p-8 reveal card-hover flex flex-col relative border-primary/30">
+                    <div class="absolute top-0 right-0 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-bl-lg rounded-tr-lg">Популярный</div>
+                    <h3 class="text-xl font-semibold mb-2">Стандарт</h3>
+                    <p class="text-sm text-gray-500 mb-6">Комплексное внедрение для отдела</p>
+                    <ul class="space-y-3 text-gray-400 text-sm mb-8 flex-1">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>До трёх агентов под разные задачи</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Обучение на данных без ограничения объёма</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Интеграция с CRM, мессенджерами, email</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Персональный менеджер и приоритетная поддержка 30 дней</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-medium hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">
+                        Обсудить внедрение
+                    </a>
+                </div>
+
+                <div class="glass rounded-xl p-8 reveal card-hover flex flex-col">
+                    <h3 class="text-xl font-semibold mb-2">VIP</h3>
+                    <p class="text-sm text-gray-500 mb-6">Полная автоматизация бизнеса</p>
+                    <ul class="space-y-3 text-gray-400 text-sm mb-8 flex-1">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Неограниченное число агентов и сценариев</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Разработка кастомных интеграций и API</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Выделенная команда под проект и SLA</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Сопровождение, доработки и аналитика 90 дней</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-lg border border-white/20 text-white font-medium hover:bg-white/5 transition-colors">
+                        Индивидуальный расчёт
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-20 bg-dark relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-6">Готовы узнать, сколько сэкономит ваш бизнес?</h2>
+                    <p class="text-lg text-gray-400 mb-8">Оставьте заявку — я проанализирую ваши процессы и рассчитаю конкретную экономию в рублях и часах. Бесплатно и без обязательств.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-gray-300">Аудит текущих процессов за 30 минут</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-gray-300">Расчёт ROI под вашу модель</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-gray-300">Демо решения для вашей ниши</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-8 reveal">
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Форма в разработке. Напишите в Telegram или на почту.');">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Имя</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-primary/50 transition-colors" placeholder="Ваше имя">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Email или Telegram</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-primary/50 transition-colors" placeholder="@username или email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Что хотите автоматизировать?</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-primary/50 transition-colors resize-none" placeholder="Кратко опишите задачу..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 px-6 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-medium hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">
+                            Получить расчёт экономии
+                        </button>
+                        <p class="text-xs text-gray-500 text-center">Отвечу в течение 2 часов в рабочее время</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <span class="text-xl font-bold gradient-text block mb-4">AI Implementation</span>
+                    <p class="text-gray-400 text-sm">Внедрение AI-агентов в бизнес-процессы. Автоматизация рутины, рост эффективности, экономия ресурсов.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Контакты</h4>
+                    <p class="text-sm text-gray-400">
+                        телефон +79052106473, email: <a href="mailto:nataklivanova@gmail.com" class="hover:text-primary transition-colors">nataklivanova@gmail.com</a>, TG: <a href="https://t.me/nata_natalyk" class="hover:text-primary transition-colors">@nata_natalyk</a>
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Навигация</h4>
+                    <div class="space-y-2 text-sm text-gray-400">
+                        <a href="#hero" class="block hover:text-primary transition-colors">Главная</a>
+                        <a href="#benefits" class="block hover:text-primary transition-colors">Польза</a>
+                        <a href="#trust" class="block hover:text-primary transition-colors">Кейсы</a>
+                        <a href="#pricing" class="block hover:text-primary transition-colors">Тарифы</a>
+                        <a href="#contact" class="block hover:text-primary transition-colors">Контакты</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-500">© 2026. Все права защищены.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://t.me/nata_natalyk" class="text-gray-400 hover:text-primary transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.501-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.33-.913.491-1.301.482-.428-.009-1.252-.242-1.865-.44-.753-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 8.000-3.472 3.811-1.703 4.602-2.001 5.117-2.009.113-.002.366.026.529.158.138.111.176.261.194.37.016.086.034.283.019.437-.018.179-.066.578-.107.882z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+    </script>
+</body>
+</html>
